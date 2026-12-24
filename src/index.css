@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  --color-burgundy: #3b0a16;
+  --color-burgundy-deep: #2a060f;
+  --color-burgundy-soft: #541222;
+  --color-gold: #c89b5b;
+  --color-gold-light: #e2be84;
+  --color-rose: #dcb092;
+  --color-leaf: #46693e;
+  --color-canvas: #faf7f3;
+  --color-surface: #ffffff;
+  --color-travertine: #f3ede5;
+  --color-line: #e5dbd0;
+  --color-ink: #231518;
+  --color-muted: #6f5e5b;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #faf7f3;
+  --bg-surface: #ffffff;
+  --bg-travertine: #f3ede5;
+  --color-burgundy: #3b0a16;
+  --color-burgundy-deep: #2a060f;
+  --color-gold: #c89b5b;
+  --color-rose: #dcb092;
+  --color-ink: #231518;
+  --color-muted: #6f5e5b;
+  --color-line: #e5dbd0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--color-ink);
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-offset: 2px;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-gold);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-right {
+  animation: slideInRight 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalScaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Hide native scrollbar on horizontal touch carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Continuous luxury feature strip marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Premium Logo Intro Splash Animations */
+@keyframes splashGlowPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+.splash-glow {
+  animation: splashGlowPulse 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes splashRingDraw {
+  from {
+    stroke-dashoffset: 542;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.splash-ring-draw {
+  stroke-dasharray: 542;
+  stroke-dashoffset: 542;
+  animation: splashRingDraw 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+@keyframes splashRingRotate {
+  from {
+    transform: rotate(0deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: rotate(36deg);
+    opacity: 1;
+  }
+}
+
+.splash-ring-outer {
+  animation: splashRingRotate 2.4s ease-out both;
+}
+
+@keyframes splashLogoPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.splash-logo-pop {
+  animation: splashLogoPop 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+@keyframes splashShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  75% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(160%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.splash-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 244, 214, 0.36) 50%,
+    transparent 100%
+  );
+  animation: splashShimmer 1.05s cubic-bezier(0.25, 1, 0.5, 1) 0.65s both;
+}
+
+@keyframes splashTitleReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(115%);
+    letter-spacing: 0.34em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.22em;
+  }
+}
+
+.splash-title {
+  animation: splashTitleReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+}
+
+@keyframes splashRuleExpand {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 140px;
+    opacity: 1;
+  }
+}
+
+.splash-rule {
+  animation: splashRuleExpand 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.68s both;
+}
+
+@keyframes splashSubtitleFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.splash-subtitle {
+  animation: splashSubtitleFade 0.65s ease-out 0.82s both;
+}
+
+@keyframes splashProgressFill {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+.splash-progress {
+  animation: splashProgressFill 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+@keyframes splashSkipFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.splash-skip {
+  animation: splashSkipFade 0.6s ease-out 0.7s both;
+}
+
+/* Hide scrollbars globally while preserving smooth scrolling */
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar,
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Print styles for order receipts and invoices */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-area {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

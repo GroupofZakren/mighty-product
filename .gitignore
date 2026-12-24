@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+.netlify/
+coverage/
+data/
+.backup/
+server.js
+.DS_Store
+*.log
+.env*
+!.env.example
